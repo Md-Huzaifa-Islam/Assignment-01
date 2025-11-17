@@ -25,12 +25,12 @@ class Person {
         this.age = age;
     }
     getDetails(): string {
-        return `Name: ${this.name}, Age: ${this.age}`;
+        return `'Name: ${this.name}, Age: ${this.age}'`;
     }
 }
 
 function filterByRating(items: Array<{title: string; rating: number}>): Array<{title: string; rating: number}> {
-    return items.filter(item => item.rating >= 4);
+    return items.filter(item => item.rating >= 4 && item.rating >= 0 && item.rating <= 5);
 }
 
 function filterActiveUsers(users: Array<{id: number; name: string; email: string; isActive: boolean}>): Array<{id: number; name: string; email: string; isActive: boolean}> {
@@ -85,6 +85,8 @@ function getUniqueValues(array1: (string | number)[], array2: (string | number)[
 
 function calculateTotalPrice(products: { name: string; price: number; quantity: number; discount?: number }[]): number {
     return products.reduce((total, product) => {
-        return total + (product.price * product.quantity);
+        const subtotal = product.price * product.quantity;
+        const discountAmount = product.discount ? subtotal * (product.discount / 100) : 0;
+        return total + (subtotal - discountAmount);
     }, 0);
 }
